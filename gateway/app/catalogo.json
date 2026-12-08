@@ -1,0 +1,55 @@
+{
+  "Cliente": {
+    "tipo": "horizontal",
+    "chave": "id_cliente",
+    "fragmentos": [
+      {"nome": "Cliente_varejo", "no": "postgres", "tabela": "clientes",
+       "predicado": {"tipo_cliente": ["varejo"]}},
+      {"nome": "Cliente_atacado", "no": "mysql", "tabela": "clientes",
+       "predicado": {"tipo_cliente": ["atacado"]}}
+    ]
+  },
+  "Pedido": {
+    "tipo": "horizontal_derivada",
+    "chave": "id_pedido",
+    "derivada_de": "Cliente",
+    "chave_estrangeira": "id_cliente",
+    "atributos_virtuais": ["tipo_cliente"],
+    "fragmentos": [
+      {"nome": "Pedido_varejo", "no": "postgres", "tabela": "pedidos",
+       "predicado": {"tipo_cliente": ["varejo"]}},
+      {"nome": "Pedido_atacado", "no": "mysql", "tabela": "pedidos",
+       "predicado": {"tipo_cliente": ["atacado"]}}
+    ]
+  },
+  "ItemPedido": {
+    "tipo": "horizontal_derivada",
+    "chave": ["id_pedido", "id_produto"],
+    "derivada_de": "Pedido",
+    "chave_estrangeira": "id_pedido",
+    "atributos_virtuais": ["tipo_cliente"],
+    "fragmentos": [
+      {"nome": "ItemPedido_varejo", "no": "postgres", "tabela": "itens_pedido",
+       "predicado": {"tipo_cliente": ["varejo"]}},
+      {"nome": "ItemPedido_atacado", "no": "mysql", "tabela": "itens_pedido",
+       "predicado": {"tipo_cliente": ["atacado"]}}
+    ]
+  },
+  "Produto": {
+    "tipo": "vertical",
+    "chave": "id_produto",
+    "fragmentos": [
+      {"nome": "Produto_basico", "no": "postgres", "tabela": "produtos",
+       "atributos": ["id_produto", "nome", "preco", "estoque"]},
+      {"nome": "Produto_detalhe", "no": "mongo", "tabela": "produtos_detalhe",
+       "atributos": ["id_produto", "categoria", "descricao", "especificacoes"]}
+    ]
+  },
+  "Avaliacao": {
+    "tipo": "nao_fragmentada",
+    "chave": "id_avaliacao",
+    "fragmentos": [
+      {"nome": "Avaliacao", "no": "mongo", "tabela": "avaliacoes"}
+    ]
+  }
+}

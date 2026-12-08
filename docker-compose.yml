@@ -5,8 +5,6 @@ services:
       POSTGRES_USER: ${PG_USER}
       POSTGRES_PASSWORD: ${PG_PASSWORD}
       POSTGRES_DB: loja
-    ports:
-      - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./init/postgres:/docker-entrypoint-initdb.d
@@ -21,8 +19,6 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: loja
-    ports:
-      - "3307:3306"
     volumes:
       - mysqldata:/var/lib/mysql
       - ./init/mysql:/docker-entrypoint-initdb.d
@@ -38,8 +34,6 @@ services:
       MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
       MONGO_INITDB_DATABASE: loja
-    ports:
-      - "27017:27017"
     volumes:
       - mongodata:/data/db
       - ./init/mongo:/docker-entrypoint-initdb.d
@@ -53,7 +47,7 @@ services:
     build: ./gateway
     env_file: .env
     ports:
-      - "8000:8000"
+      - "8000:8000"   # unica porta publicada
     depends_on:
       postgres:
         condition: service_healthy
@@ -62,7 +56,7 @@ services:
       mongo:
         condition: service_healthy
     networks: [bd2net]
-    
+
 networks:
   bd2net:
 
