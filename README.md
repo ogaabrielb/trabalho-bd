@@ -20,7 +20,7 @@ O catálogo global está em `gateway/app/catalogo.json`.
 
 ## Como rodar
 
-1. Copiar o `.env.example` para `.env`
+1. Copiar o `.env.example` para `.env` (no Windows: `copy .env.example .env`)
 2. Subir tudo:
 
 ```
@@ -64,7 +64,7 @@ docker compose exec mongo mongosh -u loja -p senha123 --quiet --eval "db.getSibl
 ## Teste de falha
 
 ```
-docker stop trabalhobd-mysql-1
+docker compose stop mysql
 ```
 
 - `GET /clientes` devolve só os clientes de varejo, com aviso de resultado parcial
@@ -72,6 +72,6 @@ docker stop trabalhobd-mysql-1
 - `POST /pedidos` de cliente atacado devolve erro 503
 - `GET /stats` mostra o MySQL fora do ar
 
-Para voltar: `docker start trabalhobd-mysql-1`. O gateway reconecta sozinho.
+Para voltar: `docker compose start mysql`. O gateway reconecta sozinho.
 
 Para testar a compensação da saga sem derrubar nada: `POST /pedidos?simular_falha=true`.
